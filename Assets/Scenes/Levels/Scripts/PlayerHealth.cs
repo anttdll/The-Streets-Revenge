@@ -19,11 +19,13 @@ public class PlayerHealth : MonoBehaviour
     public int CurrentHealth => currentHealth;
     public int MaxHealth => maxHealth;
     public bool IsFullHealth => currentHealth >= maxHealth;
+
     public void Heal(int amount)
     {
         if (isDead) return;
         currentHealth = Mathf.Min(currentHealth + amount, maxHealth);
     }
+
     void Awake()
     {
         sr = GetComponent<SpriteRenderer>();
@@ -45,6 +47,8 @@ public class PlayerHealth : MonoBehaviour
 
         currentHealth -= amount;
         currentHealth = Mathf.Max(currentHealth, 0);
+
+        AudioManager.PlayDamage();   // dano realmente aplicado
 
         if (currentHealth <= 0)
         {
@@ -82,9 +86,9 @@ public class PlayerHealth : MonoBehaviour
             GameOverManager.Instance.ShowGameOver();
         }
 
-        // desativa movimento/ataque, mas não destrói o objeto ainda
-        // (evita erros de referência null em outros scripts)
-        GetComponent<PlayerAttack>().enabled = false;
+        PlayerAttack attack = GetComponent<PlayerAttack>();
+        if (attack != null) attack.enabled = false;
+
         gameObject.SetActive(false);
     }
 }

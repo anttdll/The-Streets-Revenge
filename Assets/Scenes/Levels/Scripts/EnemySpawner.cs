@@ -32,7 +32,7 @@ public class EnemySpawner : MonoBehaviour
     void SpawnWave()
     {
         currentWave++;
-        SpawnRandomEnemies(); 
+        SpawnRandomEnemies();
     }
 
     public bool HasMoreWaves()
@@ -47,6 +47,13 @@ public class EnemySpawner : MonoBehaviour
 
     void SpawnRandomEnemies()
     {
+        if (enemyPrefabs == null || enemyPrefabs.Length == 0 ||
+            spawnPoints == null || spawnPoints.Length == 0)
+        {
+            Debug.LogWarning("EnemySpawner: faltam prefabs ou pontos de spawn em " + name);
+            return;
+        }
+
         int count = Random.Range(minEnemies, maxEnemies + 1);
         count = Mathf.Min(count, spawnPoints.Length); // não passa do número de pontos disponíveis
 
@@ -61,25 +68,45 @@ public class EnemySpawner : MonoBehaviour
             GameObject prefab = enemyPrefabs[Random.Range(0, enemyPrefabs.Length)];
             GameObject enemyInstance = Instantiate(prefab, spawnPos.position, Quaternion.identity, transform);
 
-            // registra o inimigo na sala (funciona pra qualquer tipo)
-            Inimigo inimigoComum = enemyInstance.GetComponent<Inimigo>();
+            RegisterEnemy(enemyInstance);
+        }
+    }
 
-            if (inimigoComum != null)
-            {
-                inimigoComum.parentRoom = room;
-                
+    // Registra o inimigo na sala, uma única vez, não importa o tipo
+    void RegisterEnemy(GameObject enemyInstance)
+    {
+        bool registrado = false;
 
-                room.enemies.Add(enemyInstance);
-            }
-
-            InimigoAtirador atirador = enemyInstance.GetComponent<InimigoAtirador>();
-            if (atirador != null)
-            {
-                atirador.parentRoom = room;
-                room.enemies.Add(enemyInstance);
-                Debug.Log("Adicionado inimigo. Total agora: " + room.enemies.Count);
-            }
+        Inimigo inimigoComum = enemyInstance.GetComponent<Inimigo>();
+        if (inimigoComum != null)
+        {
+            inimigoComum.parentRoom = room;
+            registrado = true;
         }
 
+        InimigoAtirador atirador = enemyInstance.GetComponent<InimigoAtirador>();
+        if (atirador != null)
+        {
+            atirador.parentRoom = room;
+            registrado = true;
+        }
+
+        InimigoKamikaze kamikaze = enemyInstance.GetComponent<InimigoKamikaze>();
+        if (kamikaze != null)
+        {
+            kamikaze.parentRoom = room;
+            registrado = true;
+        }
+
+        if (registrado)
+        {
+            room.enemies.Add(enemyInstance);
+            Debug.Log("Adicionado inimigo. Total agora: " + room.enemies.Count);
+        }
+        else
+        {
+            Debug.LogWarning("EnemySpawner: " + enemyInstance.name +
+                             " não tem Inimigo, InimigoAtirador nem InimigoKamikaze, então não foi registrado na sala.");
+        }
     }
 }

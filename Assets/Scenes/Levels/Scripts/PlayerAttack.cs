@@ -78,19 +78,19 @@ public class PlayerAttack : MonoBehaviour
 
         if (Random.value <= pitchVariationChance)
         {
-            // toca com pitch variado
             GameObject tempAudio = new GameObject("TempAudio");
             tempAudio.transform.position = transform.position;
             AudioSource source = tempAudio.AddComponent<AudioSource>();
             source.clip = meowSound;
+            source.volume = AudioManager.SfxVolume;   // NOVO
             source.pitch = 1f + Random.Range(-pitchVariation, pitchVariation);
             source.Play();
             Destroy(tempAudio, meowSound.length / source.pitch);
         }
         else
         {
-            // toca normal, sem variação
-            AudioSource.PlayClipAtPoint(meowSound, transform.position);
+            AudioManager.PlaySFXAt(meowSound, transform.position);
         }
     }
+
 }

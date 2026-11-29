@@ -13,6 +13,11 @@ public class Boss2 : MonoBehaviour
     [Header("Inimigos")]
     public GameObject inimigoPrefab;
     public GameObject inimigoShooterPrefab;
+    public GameObject inimigoKamikazePrefab;
+
+    [Header("Chances de spawn (0 a 1)")]
+    [Range(0f, 1f)] public float kamikazeChance = 0.25f;
+    [Range(0f, 1f)] public float shooterChance = 0.30f;
 
     [Header("Spawn")]
     public float spawnInterval = 2f;
@@ -44,6 +49,9 @@ public class Boss2 : MonoBehaviour
 
     [Header("Áudio")]
     public AudioClip deathSound;
+    public AudioClip bossMusic;      // música da luta
+
+    private bool musicStarted;
 
     private SpriteRenderer sr;
     private Rigidbody2D rb;
@@ -164,11 +172,20 @@ public class Boss2 : MonoBehaviour
             return;
 
         // FORA DA SALA DO BOSS
+        
         if (!IsBossRoomActive())
         {
             rb.linearVelocity = Vector2.zero;
             return;
         }
+
+        // COMEÇOU A LUTA: troca a música (só uma vez)
+        if (!musicStarted)
+        {
+            musicStarted = true;
+            AudioManager.PlayMusic(bossMusic);
+        }
+
 
         // ANIMAÇÃO DE ATAQUE
         if (isAttacking)
@@ -287,17 +304,19 @@ public class Boss2 : MonoBehaviour
 
     void SpawnEnemy()
     {
-        GameObject prefab = null;
+        GameObject prefab = inimigoPrefab;   // padrão: inimigo comum
 
-        // 30% de chance de Shooter
-        if (inimigoShooterPrefab != null &&
-            Random.value < 0.3f)
+        // um único sorteio, dividido em faixas:
+        // [0 ... 0.25) kamikaze | [0.25 ... 0.55) shooter | resto: comum
+        float roll = Random.value;
+
+        if (inimigoKamikazePrefab != null && roll < kamikazeChance)
+        {
+            prefab = inimigoKamikazePrefab;
+        }
+        else if (inimigoShooterPrefab != null && roll < kamikazeChance + shooterChance)
         {
             prefab = inimigoShooterPrefab;
-        }
-        else
-        {
-            prefab = inimigoPrefab;
         }
 
         if (prefab == null)
@@ -307,11 +326,7 @@ public class Boss2 : MonoBehaviour
             (Vector2)transform.position +
             Random.insideUnitCircle * spawnRadius;
 
-        Instantiate(
-            prefab,
-            spawnPosition,
-            Quaternion.identity
-        );
+        Instantiate(prefab, spawnPosition, Quaternion.identity);
     }
 
     int CountEnemies()
@@ -356,12 +371,14 @@ public class Boss2 : MonoBehaviour
 
         rb.linearVelocity = Vector2.zero;
 
+        AudioManager.ReturnToLevelMusic();   // ou AudioManager.StopMusic(); se preferir silêncio
+
         if (deathSound != null)
         {
-            AudioSource.PlayClipAtPoint(
-                deathSound,
-                transform.position
-            );
+            if (deathSound != null)
+            {
+                AudioManager.PlaySFXAt(deathSound, transform.position);
+            }
         }
 
         if (parentRoom != null)

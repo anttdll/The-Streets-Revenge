@@ -132,25 +132,27 @@ public class GatoProjetil : MonoBehaviour
         // =========================
         // INIMIGOS
         // =========================
-
         if (other.CompareTag("Inimigo"))
         {
             hasHit = true;
 
-            Inimigo inimigo =
-                other.GetComponent<Inimigo>();
-
+            Inimigo inimigo = other.GetComponent<Inimigo>();
             if (inimigo != null)
             {
                 inimigo.TakeDamage(damage);
             }
 
-            InimigoAtirador atirador =
-                other.GetComponent<InimigoAtirador>();
-
+            InimigoAtirador atirador = other.GetComponent<InimigoAtirador>();
             if (atirador != null)
             {
                 atirador.TakeDamage(damage);
+            }
+
+            // NOVO
+            InimigoKamikaze kamikaze = other.GetComponent<InimigoKamikaze>();
+            if (kamikaze != null)
+            {
+                kamikaze.TakeDamage(damage);
             }
 
             SpawnHitEffect();
