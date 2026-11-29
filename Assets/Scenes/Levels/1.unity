@@ -18238,8 +18238,8 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 355697555}
   m_PrefabAsset: {fileID: 0}
---- !u!58 &288891480
-CircleCollider2D:
+--- !u!60 &288891480
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -18272,8 +18272,33 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.000000031707565, y: 0.23904972}
-  m_Radius: 0.4619265
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.4814815, y: 0.1851852}
+    oldSize: {x: 0.84375, y: 0.84375}
+    newSize: {x: 0.8125, y: 1.625}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.12882948, y: 0.69214123}
+      - {x: -0.15299137, y: 0.6621587}
+      - {x: -0.3544868, y: 0.40202224}
+      - {x: -0.42706043, y: 0.12266583}
+      - {x: -0.35199526, y: -0.10361625}
+      - {x: -0.20836653, y: -0.15004377}
+      - {x: -0.055030454, y: -0.16211972}
+      - {x: 0.25642303, y: -0.135977}
+      - {x: 0.3559696, y: -0.043334387}
+      - {x: 0.4375, y: -0.03125}
+      - {x: 0.45131248, y: 0.266602}
+      - {x: 0.4029912, y: 0.44847703}
+      - {x: 0.34736964, y: 0.55654263}
+      - {x: 0.27262297, y: 0.6216127}
+  m_UseDelaunayMesh: 0
 --- !u!1001 &307527613
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24418,11 +24443,93 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 23
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2393967728453671181, guid: 84395be60ff2def43bb58fa039614eab, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7947911505737750455, guid: 84395be60ff2def43bb58fa039614eab,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1383475331}
   m_SourcePrefab: {fileID: 100100000, guid: 84395be60ff2def43bb58fa039614eab, type: 3}
+--- !u!1 &1383475330 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7947911505737750455, guid: 84395be60ff2def43bb58fa039614eab,
+    type: 3}
+  m_PrefabInstance: {fileID: 1383475329}
+  m_PrefabAsset: {fileID: 0}
+--- !u!60 &1383475331
+PolygonCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1383475330}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0}
+    oldSize: {x: 1.15625, y: 2.28125}
+    newSize: {x: 0.8125, y: 1.625}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: 0.359375, y: 2.15625}
+      - {x: 0.203125, y: 2.28125}
+      - {x: -0.265625, y: 2.28125}
+      - {x: -0.40601042, y: 1.9619284}
+      - {x: -0.3834689, y: 1.6405543}
+      - {x: -0.4439441, y: 1.3225089}
+      - {x: -0.44233948, y: 1.226477}
+      - {x: -0.45814404, y: 1.1602407}
+      - {x: -0.48128113, y: 1.0756775}
+      - {x: -0.4945149, y: 0.97215563}
+      - {x: -0.46881676, y: 0.8120622}
+      - {x: -0.49452782, y: 0.73163396}
+      - {x: -0.52676547, y: 0.7016282}
+      - {x: -0.5609224, y: 0.7047496}
+      - {x: -0.5055398, y: 0.05414206}
+      - {x: 0.51670676, y: 0.05414206}
+      - {x: 0.58937204, y: 0.17791143}
+      - {x: 0.58744943, y: 0.642641}
+      - {x: 0.507453, y: 0.9162416}
+      - {x: 0.4784741, y: 1.1061091}
+      - {x: 0.46508166, y: 1.2734956}
+      - {x: 0.44811943, y: 1.5134888}
+      - {x: 0.4158141, y: 1.7940478}
+      - {x: 0.421875, y: 1.96875}
+  m_UseDelaunayMesh: 0
 --- !u!1 &1384671577
 GameObject:
   m_ObjectHideFlags: 0
@@ -31811,7 +31918,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.10300001, y: 0.08800001}
   m_AnchorMax: {x: 0.88377076, y: 0.93539315}
-  m_AnchoredPosition: {x: 12.700012, y: -48.076004}
+  m_AnchoredPosition: {x: 12.700012, y: -48.07602}
   m_SizeDelta: {x: 420.92, y: 235.76}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1915138241 stripped
@@ -31820,8 +31927,8 @@ GameObject:
     type: 3}
   m_PrefabInstance: {fileID: 149626861}
   m_PrefabAsset: {fileID: 0}
---- !u!58 &1915138242
-CircleCollider2D:
+--- !u!60 &1915138242
+PolygonCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -31854,8 +31961,33 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.024580147, y: -0.17187496}
-  m_Radius: 0.3987072
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.7894737}
+    oldSize: {x: 0.75, y: 0.59375}
+    newSize: {x: 0.8125, y: 1.625}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Points:
+    m_Paths:
+    - - {x: -0.17548609, y: 0.12718171}
+      - {x: -0.3057778, y: -0.06615615}
+      - {x: -0.38606775, y: -0.20935678}
+      - {x: -0.34255204, y: -0.43820727}
+      - {x: -0.27302146, y: -0.48849627}
+      - {x: 0.010617554, y: -0.46220517}
+      - {x: 0.043516107, y: -0.4323304}
+      - {x: 0.10462769, y: -0.38093236}
+      - {x: 0.16583055, y: -0.34643817}
+      - {x: 0.29279858, y: -0.33791247}
+      - {x: 0.40738264, y: -0.25175253}
+      - {x: 0.3913646, y: -0.08024031}
+      - {x: 0.32957298, y: 0.029775564}
+      - {x: 0.26178125, y: 0.13808995}
+  m_UseDelaunayMesh: 0
 --- !u!1001 &1925453479
 PrefabInstance:
   m_ObjectHideFlags: 0
