@@ -1,4 +1,3 @@
-using System.Xml;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -29,42 +28,28 @@ public class VictoryManager : MonoBehaviour
 
     public void GoToNextLevel()
     {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(nextSceneName);
-        if (SceneManager.GetActiveScene().name == "2")
-        {
-            SceneManager.LoadScene(nextSceneName2);
-
-        }
+        // Se estiver na cena "2", vai pra nextSceneName2; senão, vai pra nextSceneName
+        string target = SceneManager.GetActiveScene().name == "2" ? nextSceneName2 : nextSceneName;
+        SceneTransition.Go(target, false);
     }
-
-    
 
     public void Menuzin()
     {
-        Time.timeScale = 1f;
-
         if (GameData.Instance != null)
         {
             GameData.Instance.ResetGame();
         }
 
-        SceneManager.LoadScene(menu);
+        SceneTransition.Go(menu, false);
     }
-
 
     public void Restart()
     {
-        Time.timeScale = 1f;
-
-        // Reseta os dados do jogo
         if (GameData.Instance != null)
         {
             GameData.Instance.ResetGame();
         }
 
-
-        SceneManager.LoadScene(Recomeca);
-
+        SceneTransition.Go(Recomeca, false);
     }
 }

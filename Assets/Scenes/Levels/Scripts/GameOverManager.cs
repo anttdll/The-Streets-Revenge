@@ -6,7 +6,7 @@ public class GameOverManager : MonoBehaviour
     public static GameOverManager Instance;
 
     [Header("UI")]
-    public GameObject gameOverPanel; // arraste um Panel da UI aqui
+    public GameObject gameOverPanel;
 
     private void Awake()
     {
@@ -17,12 +17,11 @@ public class GameOverManager : MonoBehaviour
     public void ShowGameOver()
     {
         if (gameOverPanel != null) gameOverPanel.SetActive(true);
-        Time.timeScale = 0f; // pausa o jogo
+        Time.timeScale = 0f;
     }
 
     public void Restart()
     {
-        Time.timeScale = 1f;
-        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        SceneTransition.Go(SceneManager.GetActiveScene().name, false);
     }
 }

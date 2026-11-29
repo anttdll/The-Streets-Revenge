@@ -18435,7 +18435,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 990350205
-  m_SortingLayer: 11
+  m_SortingLayer: 10
   m_SortingOrder: 0
   m_Sprite: {fileID: -787022987, guid: 57384e3e200e7894ab6388c334a13241, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -20273,7 +20273,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 990350205
-  m_SortingLayer: 11
+  m_SortingLayer: 10
   m_SortingOrder: 0
   m_Sprite: {fileID: -547065203, guid: 57384e3e200e7894ab6388c334a13241, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -20640,7 +20640,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 990350205
-  m_SortingLayer: 11
+  m_SortingLayer: 10
   m_SortingOrder: 0
   m_Sprite: {fileID: 1929466072, guid: 57384e3e200e7894ab6388c334a13241, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -23673,8 +23673,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: -0.000061035}
+  m_AnchoredPosition: {x: 0, y: -18.037}
+  m_SizeDelta: {x: 0, y: 36.075}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1238344895
 GameObject:
@@ -26620,7 +26620,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 990350205
-  m_SortingLayer: 11
+  m_SortingLayer: 10
   m_SortingOrder: 0
   m_Sprite: {fileID: 685980810, guid: 57384e3e200e7894ab6388c334a13241, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -31752,7 +31752,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1914810654
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -31811,8 +31811,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.10300001, y: 0.08800001}
   m_AnchorMax: {x: 0.88377076, y: 0.93539315}
-  m_AnchoredPosition: {x: 12.700989, y: -12.631989}
-  m_SizeDelta: {x: 420.92, y: 164.82}
+  m_AnchoredPosition: {x: 12.700012, y: -48.076004}
+  m_SizeDelta: {x: 420.92, y: 235.76}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1915138241 stripped
 GameObject:

@@ -32,14 +32,14 @@ void Start()
 
     }
 
-   public void Jogar()
+    public void Jogar()
     {
-        SceneManager.LoadScene("1");
-
         if (GameData.Instance != null)
         {
             GameData.Instance.ResetGame();
         }
+
+        SceneTransition.Go("1", false);   // false = sem flash
     }
 
 
